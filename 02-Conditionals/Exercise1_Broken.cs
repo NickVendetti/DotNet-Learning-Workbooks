@@ -22,33 +22,42 @@ class Exercise1_Broken
         int mileage = 45000;
         int monthsSinceOilChange = 4;
         int milesSinceOilChange = 4500;
-        string customerType = "Regular";  // Can be "New", "Regular", or "VIP"
+        const int SERVICE_DUE = 5000;
+        string customerType = "VIP"; // Can be "New", "Regular", or "VIP"
         bool isWeekend = true;
-        double engineTemp = 195.5;  // Normal is 180-220
-        double oilPressure = 40;     // Normal is 25-65 PSI
+        double engineTemp = 195.5; // Normal is 180-220
+        double oilPressure = 40; // Normal is 25-65 PSI
 
         // Check if oil change needed
         // BUG: Assignment instead of comparison!
-        if (milesSinceOilChange = 5000)
+        // if oil change not due, report to user how many miles until service due.
+
+        if (milesSinceOilChange == SERVICE_DUE)
         {
             Console.WriteLine("✓ Oil change recommended at exactly 5000 miles");
         }
+        else
+        {
+            // 5000 - 4500 = milesUntilNextService
+            var milesUntilNextService = SERVICE_DUE - milesSinceOilChange;
+            Console.WriteLine($"You have {milesUntilNextService} miles until your next service!");
+        }
 
         // BUG: Should recommend if EITHER condition is true, not both
-        if (milesSinceOilChange > 3000 & monthsSinceOilChange > 3)
+        if (milesSinceOilChange > 3000 || monthsSinceOilChange > 3)
         {
             Console.WriteLine("✓ Oil change needed (mileage AND time)");
         }
 
         // Check engine health
         // BUG: Wrong operator - should be && not &
-        if (engineTemp > 180 & engineTemp < 220)
+        if (engineTemp > 180 && engineTemp < 220)
         {
             Console.WriteLine("✓ Engine temperature normal");
         }
 
-        // BUG: Logic is inverted! 
-        if (oilPressure < 25 && oilPressure > 65)  // This is impossible!
+        // BUG: Logic is inverted!
+        if (oilPressure >= 25 && oilPressure <= 65) // This is impossible!
         {
             Console.WriteLine("✓ Oil pressure normal");
         }
@@ -59,14 +68,14 @@ class Exercise1_Broken
 
         // Customer discount check
         // BUG: String comparison is case sensitive!
-        if (customerType == "vip")  // Won't match "VIP"
+        if (customerType == "VIP") // Won't match "VIP"
         {
             Console.WriteLine("✓ VIP discount applied");
         }
 
         // Weekend surcharge
         // BUG: Assignment instead of comparison again!
-        if (isWeekend = false)
+        if (isWeekend == false)
         {
             Console.WriteLine("✓ No weekend surcharge");
         }
@@ -78,30 +87,39 @@ class Exercise1_Broken
         // Complex service recommendation
         // BUG: Multiple issues here!
         bool needsService = false;
-        if (mileage > 30000)
+        if (mileage >= 30000 && mileage < 60000)
         {
             needsService = true;
+            Console.WriteLine("You need 30k service!");
         }
-        if (mileage > 60000)  // BUG: This overwrites the previous value!
+        else if (mileage >= 60000) // BUG: This overwrites the previous value!
         {
-            needsService = false;  // Why would we NOT need service at higher mileage?
+            needsService = true;
+            Console.WriteLine("You need 60k service."); // Why would we NOT need service at higher mileage?
         }
+        Console.WriteLine(needsService);
 
         // Warranty check
         bool underWarranty = true;
         // BUG: Using bitwise OR instead of logical OR
-        if (mileage > 36000 | monthsSinceOilChange > 36)
+        if (mileage > 36000 || monthsSinceOilChange > 36)
         {
             underWarranty = false;
         }
+        Console.WriteLine(underWarranty);
 
         // Priority calculation
         // BUG: Mixing && and || incorrectly - needs parentheses!
-        if (engineTemp > 220 || oilPressure < 25 && customerType == "VIP")
+        if ((engineTemp > 220 || oilPressure < 25) && customerType == "VIP")
         {
             Console.WriteLine("⚠️ PRIORITY SERVICE NEEDED");
         }
+        else
+        {
+            Console.WriteLine("You are not important.");
+        }
 
+        //**** I STRUGGLED WITH THIS ONE****//
         // Service bay assignment
         int bayNumber = 0;
         // BUG: No else-if structure, all conditions run!
@@ -109,22 +127,27 @@ class Exercise1_Broken
         {
             bayNumber = 1;
         }
-        if (customerType == "Regular")
+        else if (customerType == "Regular")
         {
             bayNumber = 2;
         }
-        if (customerType == "New")
+        else if (customerType == "New")
         {
             bayNumber = 3;
+        }
+        else
+        {
+            bayNumber = 4;
+            Console.WriteLine("Leave us alone.");
         }
         // BUG: bayNumber could still be 0!
         Console.WriteLine($"Assigned to Bay {bayNumber}");
 
         // Brake check logic
         bool brakesOK = true;
-        int brakeThickness = 3;  // mm
+        int brakeThickness = 3; // mm
         // BUG: NOT operator used incorrectly
-        if (!brakeThickness > 2)  // This is !(brake > 2) not (!brake) > 2
+        if (!(brakeThickness > 2)) // This is !(brake > 2) not (!brake) > 2
         {
             brakesOK = false;
         }
@@ -136,7 +159,7 @@ class Exercise1_Broken
         Console.WriteLine($"Brakes OK: {brakesOK}");
 
         // BUG: Dead code - unreachable!
-        return;
+
         Console.WriteLine("Thank you for choosing our shop!");
     }
 }
@@ -144,7 +167,7 @@ class Exercise1_Broken
 /*
 🐛 DEBUGGING TIPS:
 
-1. = vs == 
+1. = vs ==
    - Single = assigns a value
    - Double == compares values
 
