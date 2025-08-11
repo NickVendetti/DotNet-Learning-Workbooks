@@ -46,28 +46,28 @@ class Exercise1_Broken
 
         // ===== PROBLEM 2: Uninitialized variables =====
         // 🎯 FOCUS: Variables must be given a value before use
-        int orderCount;
+        int orderCount = 5;
         Console.WriteLine($"Orders today: {orderCount}");
         // ===== END PROBLEM 2 =====
 
         // ===== PROBLEM 3: Bad naming conventions =====
         // 🎯 FOCUS: Variable names should follow C# conventions
-        int CustomerAge = 35; // Should start with lowercase
-        string part_number = "AB-123"; // Should use camelCase, not snake_case
+        int customerAge = 35; // Should start with lowercase
+        string partNumber = "AB-123"; // Should use camelCase, not snake_case
         double secondDiscount = 0.15; // Can't start with a number!
         // ===== END PROBLEM 3 =====
 
         // ===== PROBLEM 6: Type confusion with math =====
         // 🎯 FOCUS: Can't do math with strings - need numbers
-        string hoursWorked = "8";
-        string hourlyRate = "45";
+        int hoursWorked = 8;
+        int hourlyRate = 45;
         double totalPay = hoursWorked * hourlyRate; // Can't multiply strings!
         // ===== END PROBLEM 6 =====
 
         Console.WriteLine($"Bolts: {boltsInStock}");
-        Console.WriteLine($"Customer: {customerName}");
-        Console.WriteLine($"Part Price: ${partPrice}");
-        Console.WriteLine($"Total Pay: ${totalPay}");
+        Console.WriteLine($"Customer: {customerName} {customerAge}");
+        Console.WriteLine($"Part Price: ${partPrice}{partNumber}");
+        Console.WriteLine($"Total Pay: ${totalPay}{secondDiscount}");
 
         // ===== PROBLEM 7: Null reference waiting to happen =====
         // 🎯 FOCUS: Check for null before using nullable variables

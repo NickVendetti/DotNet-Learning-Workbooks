@@ -24,19 +24,19 @@ class Exercise2_DiagnosticTree
         bool engineStarts = true;
         bool hasElectricity = true;
         bool hasFuel = true;
-        bool hasCompression = false;  // This is the problem!
+        bool hasCompression = false; // This is the problem!
         int rpmIdle = 750;
-        int oilPressure = 15;  // PSI (normal: 25-65)
-        double coolantTemp = 225;  // F (normal: 180-220)
+        int oilPressure = 15; // PSI (normal: 25-65)
+        double coolantTemp = 225; // F (normal: 180-220)
         bool checkEngineLight = true;
-        string lastService = "oil_change";  // oil_change, tune_up, inspection
+        string lastService = "oil_change"; // oil_change, tune_up, inspection
         int daysSinceService = 45;
 
         Console.WriteLine("🔍 Running diagnostics...\n");
 
         // PROBLEM 1: Order of operations confusion
         // BUG: This doesn't work as expected due to operator precedence
-        if (engineStarts && hasElectricity || hasFuel && hasCompression)
+        if ((engineStarts && hasElectricity) || hasFuel && hasCompression)
         {
             Console.WriteLine("✓ Basic systems functional");
         }
@@ -122,7 +122,7 @@ class Exercise2_DiagnosticTree
         }
         if (engineStarts && rpmIdle > 700 && rpmIdle < 900)
         {
-            needsImmedateAttention = false;  // BUG: Why override safety concerns?
+            needsImmedateAttention = false; // BUG: Why override safety concerns?
         }
 
         // PROBLEM 6: Wrong operator precedence with dangerous conditions
@@ -138,7 +138,7 @@ class Exercise2_DiagnosticTree
         {
             canContinueDriving = true;
         }
-        else if (oilPressure >= 25 && coolantTemp <= 220 && engineStarts)  // BUG: Identical condition!
+        else if (oilPressure >= 25 && coolantTemp <= 220 && engineStarts) // BUG: Identical condition!
         {
             Console.WriteLine("This message will never print");
             canContinueDriving = false;
@@ -150,7 +150,10 @@ class Exercise2_DiagnosticTree
 
         // PROBLEM 8: Complex condition that's hard to understand
         // BUG: What is this even checking? And the logic is probably wrong too.
-        if ((engineStarts && hasFuel || hasElectricity) && !(oilPressure < 25 && coolantTemp > 220) || checkEngineLight && daysSinceService > 30 && lastService != "inspection")
+        if (
+            (engineStarts && hasFuel || hasElectricity) && !(oilPressure < 25 && coolantTemp > 220)
+            || checkEngineLight && daysSinceService > 30 && lastService != "inspection"
+        )
         {
             Console.WriteLine("System status: Unclear recommendation");
         }
@@ -175,7 +178,7 @@ class Exercise2_DiagnosticTree
         {
             return "P0171"; // Lean mixture code
         }
-        return null;  // No error code
+        return null; // No error code
     }
 }
 
@@ -185,30 +188,30 @@ class Exercise2_DiagnosticTree
 1. OPERATOR PRECEDENCE
    && has higher precedence than ||
    Use parentheses to make intentions clear!
-   
+
 2. IMPOSSIBLE CONDITIONS
    Think: Can something be < 180 AND > 220?
-   
+
 3. ARROW ANTI-PATTERN
    Too much nesting makes code hard to follow
    Consider guard clauses or early returns
-   
+
 4. STRING COMPARISON
-   "Oil_Change" != "oil_change" 
+   "Oil_Change" != "oil_change"
    Use proper case or ToLower()
-   
+
 5. LOGIC CONSISTENCY
    Don't override safety conditions with performance ones!
-   
+
 6. NULL SAFETY
    Always check strings for null before using methods
-   
+
 7. COMPLEX CONDITIONS
    If you need a comment to explain it, extract to a variable!
 
 🎯 YOUR MISSION:
 - Make the diagnostic logic actually work
-- Simplify the nested nightmare 
+- Simplify the nested nightmare
 - Fix all the logical contradictions
 - Handle edge cases safely
 - Make the code readable

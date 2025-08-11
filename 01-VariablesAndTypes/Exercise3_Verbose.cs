@@ -19,27 +19,26 @@ class Exercise3_Verbose
         Console.WriteLine("=== Verbose Service Estimate Calculator ===\n");
 
         // Customer information (WAY too many variables!)
-        string customerFirstName = "John";
-        string customerMiddleName = "Paul";
-        string customerLastName = "Smith";
-        string customerStreetAddress = "123 Main St";
-        string customerCity = "Springfield";
-        string customerState = "IL";
-        string customerZip = "62701";
-        string customerPhone1 = "555";
-        string customerPhone2 = "123";
-        string customerPhone3 = "4567";
+        var customerFullname = "John Paul Smith";
+        string StreetAddress = "123 Main St";
+        string City = "Springfield";
+        string State = "IL";
+        string zipCode = "62701";
+        var phoneNumber = "5551234567";
 
         // Vehicle information (repetitive and verbose)
-        string vehicleManufacturerCompanyName = "Toyota";
-        string vehicleModelNameString = "Camry";
-        string vehicleYearOfManufacture = "2018";
-        string vehicleIdentificationNumberVIN = "1HGBH41JXMN109186";
+        string make = "Toyota";
+        string model = "Camry";
+        string modelYear = "2018";
+        string vehicleVIN = "1HGBH41JXMN109186";
 
         // Service items (there's a pattern here we're not using...)
-        string service1Name = "Oil Change";
-        double service1Price = 39.99;
-        double service1Time = 0.5;
+        object[] service1 = new object[3];
+
+        service1[0] = "Oil Change";
+        service1[1] = 39.99;
+        service1[2] = 0.5;
+        Console.WriteLine(service1[0]);
 
         string service2Name = "Tire Rotation";
         double service2Price = 29.99;
@@ -50,9 +49,13 @@ class Exercise3_Verbose
         double service3Time = 1.0;
 
         // Labor calculation (magic numbers everywhere!)
-        double laborRatePerHour = 95.00; // This never changes, why isn't it const?
-        double shopFeePercent = 0.10; // Neither does this
-        double taxRate = 0.0875; // Or this
+        const double LABOR_RATE_PER_HOUR = 95.00; // This never changes, why isn't it const?
+        const double SHOP_FEE_PERCENT = 0.10; // Neither does this
+        const double TAX_RATE = 0.0875; // Or this
+        const double LABORCOSTS =
+            (LABOR_RATE_PER_HOUR * SHOP_FEE_PERCENT)
+            + LABOR_RATE_PER_HOUR
+            + (LABOR_RATE_PER_HOUR * TAX_RATE);
 
         // Calculate totals (so many intermediate variables!)
         double totalLaborHours = service1Time + service2Time + service3Time;
